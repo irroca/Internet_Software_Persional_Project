@@ -1,0 +1,43 @@
+# ==================== 敏感文件 ====================
+# 环境变量文件（包含 API 密钥、数据库密码等）
+.env
+.env.local
+.env.*.local
+*.env
+
+# ==================== IDE ====================
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ==================== 操作系统 ====================
+.DS_Store
+Thumbs.db
+
+# ==================== 日志 ====================
+*.log
+logs/
+
+# ==================== Node.js ====================
+node_modules/
+npm-debug.log*
+
+# ==================== Python ====================
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+.venv/
+*.egg-info/
+
+# ==================== Java/Maven ====================
+target/
+*.class
+*.jar
+*.war
+
+# ==================== Docker ====================
+# docker-compose 可能生成的 override 文件
+docker-compose.override.yml

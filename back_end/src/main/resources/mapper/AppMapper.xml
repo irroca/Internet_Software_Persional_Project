@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.example.demo.app.mapper.AppMapper">
+
+    <!-- 结果映射：定义数据库字段与 Java 属性的对应关系 -->
+    <resultMap id="AppResultMap" type="com.example.demo.app.entity.AppEntity">
+        <id property="id" column="id"/>
+        <result property="userId" column="user_id"/>
+        <result property="name" column="name"/>
+        <result property="description" column="description"/>
+        <result property="avatar" column="avatar"/>
+        <result property="systemPrompt" column="system_prompt"/>
+        <result property="model" column="model"/>
+        <result property="temperature" column="temperature"/>
+        <result property="maxTokens" column="max_tokens"/>
+        <result property="topP" column="top_p"/>
+        <result property="topK" column="top_k"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <!-- 根据用户ID查询智能体列表 -->
+    <select id="findByUserId" resultMap="AppResultMap">
+        SELECT * FROM t_app WHERE user_id = #{userId} ORDER BY created_at DESC
+    </select>
+
+    <!-- 根据 ID 查询 -->
+    <select id="findById" resultMap="AppResultMap">
+        SELECT * FROM t_app WHERE id = #{id}
+    </select>
+
+    <!-- 新增智能体 -->
+    <insert id="insert" parameterType="com.example.demo.app.entity.AppEntity" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_app (user_id, name, description, avatar, system_prompt, model, temperature, max_tokens, top_p, top_k, created_at, updated_at)
+        VALUES (#{userId}, #{name}, #{description}, #{avatar}, #{systemPrompt}, #{model}, #{temperature}, #{maxTokens}, #{topP}, #{topK}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <!-- 更新智能体 -->
+    <update id="update" parameterType="com.example.demo.app.entity.AppEntity">
+        UPDATE t_app
+        <set>
+            <if test="name != null">name = #{name},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="systemPrompt != null">system_prompt = #{systemPrompt},</if>
+            <if test="model != null">model = #{model},</if>
+            <if test="temperature != null">temperature = #{temperature},</if>
+            <if test="maxTokens != null">max_tokens = #{maxTokens},</if>
+            <if test="topP != null">top_p = #{topP},</if>
+            <if test="topK != null">top_k = #{topK},</if>
+            updated_at = #{updatedAt}
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 删除智能体 -->
+    <delete id="deleteById">
+        DELETE FROM t_app WHERE id = #{id}
+    </delete>
+
+    <!-- 检查智能体是否属于某用户 -->
+    <select id="countByIdAndUserId" resultType="int">
+        SELECT COUNT(*) FROM t_app WHERE id = #{id} AND user_id = #{userId}
+    </select>
+
+</mapper>

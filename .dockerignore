@@ -1,0 +1,33 @@
+# Git
+.git
+.gitignore
+
+# IDE
+.idea
+.vscode
+*.iml
+
+# 构建产物
+back_end/target
+front_end/node_modules
+front_end/dist
+
+# 日志
+*.log
+logs
+
+# 临时文件
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# 部署相关（避免递归）
+deploy/mysql_data
+
+# 文档
+*.md
+!README.md
+
+# 旧的 Docker 配置
+docker-mysql
